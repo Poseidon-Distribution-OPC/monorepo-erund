@@ -93,6 +93,8 @@ function email(r, t) {
  ${btn(C.SIGNUP_LINK, 'Become a Rundzee merchant →', '#fff', B.orange)}
 </td></tr>
 
+<tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${t}.jpg" width="620" alt="Happy local merchants serving customers with Rundzee" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td class="px" align="center" style="padding:14px 40px 0;font:600 13px ${font};color:${B.gray};font-style:italic">Happy merchants. Happy neighbors. That’s the Rundzee way.</td></tr>
 <tr><td class="px" style="padding:0 40px"><table width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${B.line}"><tr>
  ${perk(R.cur + '0', 'to sign up')}${perk(R.cur + '0', 'monthly fees')}${perk(C.COMMISSION, 'only when you sell')}</tr></table></td></tr>
 
