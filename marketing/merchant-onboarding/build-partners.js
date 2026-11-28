@@ -3,9 +3,8 @@
 // USA = English, $, Seattle area. PH = English, Tagalog, Bisaya, ₱, Davao/Manila/Cebu. Never mix.
 // Rider pay and requirements below are placeholders until ops confirms them. Check them before sending.
 const fs = require('fs');
-const { W, B, C, REGIONS, font, btn, phone, row, step, perk } = require('./build.js');
+const { APPS, dlButtons, W, B, C, REGIONS, font, btn, phone, row, step, perk } = require('./build.js');
 
-const LINKS = { RIDER_SIGNUP: '{{RIDER_SIGNUP_LINK}}', PROVIDER_SIGNUP: '{{PROVIDER_SIGNUP_LINK}}' };
 
 // Market-specific facts (not language-specific).
 const MARKET = {
@@ -48,7 +47,7 @@ const STR = {
       cta: 'Become a Rundzee provider →', tagline: 'Happy pros. Happy homes. That’s the Rundzee way.',
       perks: ['to list services', 'set your own rates', 'only when booked'],
       intro: a => `We're inviting cleaners, handymen, plumbers, electricians and other home service pros across ${a} to join <b>Rundzee</b>, the local app where neighbors book trusted help. <b style="color:${B.orange}">Listing is free.</b> You set your prices and hours, and we only earn a small share when you get booked.`,
-      steps: p => [['Download Rundzee', 'Free on the App Store and Google Play.'], ['Tap “Become a Provider”', 'Sign up with your phone number or email.'],
+      steps: p => [['Download Rundzee', 'Free on Google Play (iPhone version coming soon).'], ['Tap “Become a Provider”', 'Sign up with your phone number or email.'],
         ['Build your profile', 'Photo, services, service area, rates and availability.'], ['Verify your ID', 'Plus any license or certificate for your trade.'],
         ['Connect payouts', `Payments go straight to ${p}.`], ['Get booked', 'Accept jobs, chat with customers and get rated.']],
       ui: { s1: 'Your services', s2: 'New booking', when: 'Tomorrow · 10:00 AM', accept: 'Accept job', s3: 'Earnings', wk: 'This week', jobs: 'Jobs done', rate: 'Rating' },
@@ -80,7 +79,7 @@ const STR = {
       cta: 'Maging Rundzee provider →', tagline: 'Masayang pro. Masayang tahanan. Ganyan sa Rundzee.',
       perks: ['sa pag-lista', 'ikaw ang magpe-presyo', 'kapag may booking lang'],
       intro: a => `Iniimbitahan namin ang mga aircon technician, tubero, electrician, tagalinis, labandera at iba pang home service pro sa ${a} na sumali sa <b>Rundzee</b>, ang lokal na app kung saan nagbu-book ang mga kapitbahay ng maaasahang serbisyo. <b style="color:${B.orange}">Libre ang pag-lista.</b> Ikaw ang magtatakda ng presyo at oras, at maliit na porsyento lang ang kinikita namin kapag may booking ka.`,
-      steps: p => [['I-download ang Rundzee', 'Libre sa App Store at Google Play.'], ['I-tap ang “Become a Provider”', 'Mag-sign up gamit ang mobile number o email.'],
+      steps: p => [['I-download ang Rundzee', 'Libre sa Google Play (paparating na ang iPhone version).'], ['I-tap ang “Become a Provider”', 'Mag-sign up gamit ang mobile number o email.'],
         ['Buuin ang profile', 'Litrato, serbisyo, lugar na sakop, presyo at oras.'], ['I-verify ang ID', 'Pati lisensya o sertipiko (hal. TESDA) kung mayroon.'],
         ['I-connect ang payout', `Diretsong papasok ang bayad sa ${p}.`], ['Ma-book!', 'Tumanggap ng trabaho, makipag-chat sa customer at makakuha ng rating.']],
       ui: { s1: 'Iyong serbisyo', s2: 'Bagong booking', when: 'Bukas · 10:00 AM', accept: 'Tanggapin', s3: 'Kita', wk: 'Ngayong linggo', jobs: 'Natapos', rate: 'Rating' },
@@ -112,7 +111,7 @@ const STR = {
       cta: 'Mahimong Rundzee provider →', tagline: 'Malipayong pro. Malipayong panimalay. Mao na ang Rundzee.',
       perks: ['sa pag-lista', 'ikaw ang mopresyo', 'kung naa ra kay booking'],
       intro: a => `Gidapit namo ang mga aircon technician, tubero, electrician, tiglimpyo, labandera ug uban pang home service pro sa ${a} nga moapil sa <b>Rundzee</b>, ang lokal nga app diin ang mga silingan mo-book og kasaligan nga serbisyo. <b style="color:${B.orange}">Libre ang pag-lista.</b> Ikaw ang motakda sa presyo ug oras, ug gamay ra nga porsyento among kitaon kung naa kay booking.`,
-      steps: p => [['I-download ang Rundzee', 'Libre sa App Store ug Google Play.'], ['I-tap ang “Become a Provider”', 'Pag-sign up gamit ang mobile number o email.'],
+      steps: p => [['I-download ang Rundzee', 'Libre sa Google Play (moabot na ang iPhone version).'], ['I-tap ang “Become a Provider”', 'Pag-sign up gamit ang mobile number o email.'],
         ['Himoa ang profile', 'Litrato, serbisyo, lugar nga sakop, presyo ug oras.'], ['I-verify ang ID', 'Apil ang lisensya o sertipiko (pananglitan TESDA) kung naa.'],
         ['I-connect ang payout', `Diretso mosulod ang bayad sa ${p}.`], ['Ma-book!', 'Pagdawat og trabaho, pakig-chat sa customer ug pagkuha og rating.']],
       ui: { s1: 'Imong serbisyo', s2: 'Bag-ong booking', when: 'Ugma · 10:00 AM', accept: 'Dawaton', s3: 'Kita', wk: 'Karong semanaha', jobs: 'Nahuman', rate: 'Rating' },
@@ -153,7 +152,7 @@ function email(r, kind, lang) {
   const R = { ...REGIONS[r], ...(PH_LOCAL[lang] || {}) };
   const city = { tl: 'Metro Manila', ceb: 'Davao ug Cebu' }[lang] || R.cities[0];
   const subject = K.subject(city);
-  const signup = kind === 'rider' ? LINKS.RIDER_SIGNUP : LINKS.PROVIDER_SIGNUP;
+  const signup = APPS[kind].signup;
   const payout = { tl: 'iyong bangko o GCash / Maya', ceb: 'imong bangko o GCash / Maya' }[lang] || M[kind].payout;
   const vehicle = { tl: 'motor, bisikleta o e-bike', ceb: 'motor, bisikleta o e-bike' }[lang] || M.rider.vehicle;
   const reqs = { tl: ['18 pataas', 'Driver’s license (para sa motor)', 'OR/CR ng sasakyan', 'NBI o police clearance', 'Smartphone'], ceb: ['18 pataas', 'Driver’s license (para sa motor)', 'OR/CR sa sakyanan', 'NBI o police clearance', 'Smartphone'] }[lang] || M.rider.reqs;
@@ -199,7 +198,7 @@ function email(r, kind, lang) {
 <tr><td class="px" style="padding:10px 40px 34px"><table width="100%" cellpadding="0" cellspacing="0" style="background:${B.ink};border-radius:16px"><tr><td align="center" style="padding:26px 16px">
  <img src="${A}/rundzee-icon.png" width="52" alt="" style="display:block;margin:0 auto 12px;border-radius:12px">
  <div style="font:800 19px ${font};color:#fff;margin-bottom:16px">${S.dl}</div>
- ${btn(C.DOWNLOAD_IOS, ' App Store', B.orange, '#fff')}&nbsp;&nbsp;${btn(C.DOWNLOAD_ANDROID, '▶ Google Play', B.orange, '#fff')}
+ ${dlButtons(APPS[kind], B, btn)}
 </td></tr></table></td></tr>
 <tr><td class="px" style="background:${B.peach};padding:30px 40px;font-family:${font}">
  <div style="font:700 12px ${font};color:${B.orange};letter-spacing:2px;text-transform:uppercase">${S.mission}</div>

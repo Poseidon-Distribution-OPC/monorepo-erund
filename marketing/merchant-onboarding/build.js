@@ -6,10 +6,7 @@ const fs = require('fs');
 const B = { orange: '#F15F2D', orangeDark: '#D94B1C', peach: '#FFF1EB', ink: '#1C1C1E', gray: '#6B6B70', line: '#F0E2DB' };
 const C = {
   ASSET_BASE: 'assets', // change to your hosted URL, e.g. https://rundzee.com/email
-  DOWNLOAD_IOS: '{{APP_STORE_LINK}}',
-  DOWNLOAD_ANDROID: '{{GOOGLE_PLAY_LINK}}',
-  SIGNUP_LINK: '{{MERCHANT_SIGNUP_LINK}}',
-  SUPPORT_EMAIL: '{{SUPPORT_EMAIL}}',
+  SUPPORT_EMAIL: 'support@rundzee.ph',
   UNSUBSCRIBE: '{{UNSUBSCRIBE_LINK}}',
   COMMISSION: '{{X%}}',
   MISSION: 'Empower every local food and shop merchant with free, simple tools to reach more customers and keep more of what they earn.',
@@ -32,6 +29,14 @@ const TYPES = {
 
 // ---- Copy per language. en = English, tl = Tagalog (Taglish business tone), ceb = Bisaya/Cebuano.
 // Have a native speaker proofread tl/ceb before sending.
+// Real app links (from rundzee.ph site config). Provider has no iOS app yet.
+const APPS = {
+  merchant: { ios: 'https://apps.apple.com/app/id6768146403', android: 'https://play.google.com/store/apps/details?id=com.devsposeidon.merch.rundzee.ph', signup: 'https://www.rundzee.ph/merchants' },
+  rider:    { ios: 'https://apps.apple.com/app/id6768494461', android: 'https://play.google.com/store/apps/details?id=com.devsposeidon.ride.rundzee.ph', signup: 'https://www.rundzee.ph/riders' },
+  provider: { ios: null, android: 'https://play.google.com/store/apps/details?id=com.devsposeidon.provider.rundzee', signup: 'https://www.rundzee.ph/providers' },
+  customer: { ios: 'https://apps.apple.com/app/id6759538633', android: 'https://play.google.com/store/apps/details?id=com.devsposeidon.rundzee.ph.v2' },
+};
+const dlButtons = (app, B, btn) => [app.ios && btn(app.ios, ' App Store', B.orange, '#fff'), btn(app.android, '▶ Google Play', B.orange, '#fff')].filter(Boolean).join('&nbsp;&nbsp;');
 const STR = {
   en: {
     noun: { food: 'restaurants, cafés, food trucks and home kitchens', shop: 'stores, boutiques and retail shops' },
@@ -191,7 +196,7 @@ function email(r, t, lang = 'en') {
  <div style="font:700 12px ${font};color:#fff;opacity:.85;letter-spacing:2px;text-transform:uppercase;margin-top:34px">${S.kicker(t)}</div>
  <h1 class="h1" style="font:800 34px/1.15 ${font};color:#fff;margin:10px 0 14px">${S.h1(S.word[t])}</h1>
  <div style="margin:0 0 24px">${chips}</div>
- ${btn(C.SIGNUP_LINK, S.cta, '#fff', B.orange)}
+ ${btn(APPS.merchant.signup, S.cta, '#fff', B.orange)}
 </td></tr>
 
 <tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${t}.jpg" width="620" alt="Happy local merchants serving customers with Rundzee" style="display:block;width:100%;height:auto;border:0"></td></tr>
@@ -219,7 +224,7 @@ function email(r, t, lang = 'en') {
 <tr><td class="px" style="padding:10px 40px 34px"><table width="100%" cellpadding="0" cellspacing="0" style="background:${B.ink};border-radius:16px"><tr><td align="center" style="padding:26px 16px">
  <img src="${A}/rundzee-icon.png" width="52" alt="" style="display:block;margin:0 auto 12px;border-radius:12px">
  <div style="font:800 19px ${font};color:#fff;margin-bottom:16px">${S.dlTitle}</div>
- ${btn(C.DOWNLOAD_IOS, ' App Store', B.orange, '#fff')}&nbsp;&nbsp;${btn(C.DOWNLOAD_ANDROID, '▶ Google Play', B.orange, '#fff')}
+ ${dlButtons(APPS.merchant, B, btn)}
 </td></tr></table></td></tr>
 
 <tr><td class="px" style="background:${B.peach};padding:30px 40px;font-family:${font}">
@@ -242,7 +247,7 @@ function email(r, t, lang = 'en') {
   return { subject, html };
 }
 
-module.exports = { W, B, C, REGIONS, font, btn, phone, row, step, perk };
+module.exports = { APPS, dlButtons, W, B, C, REGIONS, font, btn, phone, row, step, perk };
 if (require.main !== module) return;
 
 const out = [];
