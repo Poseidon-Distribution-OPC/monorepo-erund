@@ -10,15 +10,17 @@ const C = {
   DOWNLOAD_ANDROID: '{{GOOGLE_PLAY_LINK}}',
   SIGNUP_LINK: '{{MERCHANT_SIGNUP_LINK}}',
   SUPPORT_EMAIL: '{{SUPPORT_EMAIL}}',
-  COMPANY_ADDRESS: 'Poseidon OPC · Auburn, WA, USA',
   UNSUBSCRIBE: '{{UNSUBSCRIBE_LINK}}',
   COMMISSION: '{{X%}}',
   MISSION: 'Empower every local food and shop merchant with free, simple tools to reach more customers and keep more of what they earn.',
-  VISION: 'Thriving neighborhoods where local merchants — from Seattle to Cebu — win online, together with their communities.',
 };
 const REGIONS = {
-  usa: { area: 'Greater Seattle', cities: ['Seattle', 'Tacoma', 'Auburn', 'Kent', 'Redmond'], extra: '+ 50-mile radius', cur: '$', price: ['14.50', '9.75', '6.00'], payout: 'your bank account', hi: 'Hi there,', bye: 'Thank you,' },
-  ph:  { area: 'the Philippines', cities: ['Davao City', 'Metro Manila', 'Cebu'], extra: '', cur: '₱', price: ['245', '180', '95'], payout: 'your bank or GCash / Maya', hi: 'Magandang araw po!', bye: 'Maraming salamat po,' },
+  usa: { area: 'Greater Seattle', cities: ['Seattle', 'Tacoma', 'Auburn', 'Kent', 'Redmond'], extra: '+ 50-mile radius', cur: '$', price: ['14.50', '9.75', '6.00'], payout: 'your bank account', hi: 'Hi there,', bye: 'Thank you,',
+         address: 'Poseidon OPC · Auburn, WA, USA',
+         vision: 'Thriving Puget Sound neighborhoods where every local merchant wins online, together with their community.' },
+  ph:  { area: 'the Philippines', cities: ['Davao City', 'Metro Manila', 'Cebu'], extra: '', cur: '₱', price: ['245', '180', '95'], payout: 'your bank or GCash / Maya', hi: 'Magandang araw po!', bye: 'Maraming salamat po,',
+         address: '{{PH_BUSINESS_ADDRESS}}',
+         vision: 'Thriving Filipino communities where every local merchant — from Davao to Manila to Cebu — wins online, together with their suki.' },
 };
 const TYPES = {
   food: { word: 'kitchen', noun: 'restaurants, cafés, food trucks and home kitchens', list: 'menu', listItems: 'dishes, prices and photos',
@@ -130,7 +132,7 @@ function email(r, t) {
  <div style="font:700 12px ${font};color:${B.orange};letter-spacing:2px;text-transform:uppercase">Our mission</div>
  <p style="font-size:16px;line-height:1.6;color:${B.ink};margin:6px 0 18px;font-weight:600">${C.MISSION}</p>
  <div style="font:700 12px ${font};color:${B.orange};letter-spacing:2px;text-transform:uppercase">Our vision</div>
- <p style="font-size:16px;line-height:1.6;color:${B.ink};margin:6px 0 0;font-weight:600">${C.VISION}</p>
+ <p style="font-size:16px;line-height:1.6;color:${B.ink};margin:6px 0 0;font-weight:600">${R.vision}</p>
 </td></tr>
 
 <tr><td class="px" style="padding:28px 40px;font-family:${font}">
@@ -139,7 +141,7 @@ function email(r, t) {
 </td></tr>
 
 <tr><td class="px" style="background:${B.orange};padding:20px 40px;font:500 11px/1.6 ${font};color:#fff">
- You're receiving this because your business is publicly listed in ${R.area}. ${C.COMPANY_ADDRESS}<br>
+ You're receiving this because your business is publicly listed in ${R.area}. ${R.address}<br>
  <a href="${C.UNSUBSCRIBE}" style="color:#fff;font-weight:700">Unsubscribe</a> and we'll never email you again.
 </td></tr>
 </table></td></tr></table></body></html>`;
