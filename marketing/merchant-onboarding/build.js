@@ -237,6 +237,9 @@ function email(r, t, lang = 'en') {
   return { subject, html };
 }
 
+module.exports = { B, C, REGIONS, font, btn, phone, row, step, perk };
+if (require.main !== module) return;
+
 const out = [];
 const LANGS = { usa: ['en'], ph: ['en', 'tl', 'ceb'] };
 const LANG_NAME = { en: 'English', tl: 'Tagalog', ceb: 'Bisaya' };
