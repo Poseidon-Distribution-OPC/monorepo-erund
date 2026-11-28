@@ -1,0 +1,35 @@
+# Rundzee brand rules for all posts and emails
+
+Every post, email, flyer and ad must follow these rules. Copy from the templates in this folder and change only the text.
+
+## Look
+- **Main color:** Rundzee orange `#F15F2D`. Use it for the header, the buttons and the highlights.
+- **Supporting colors:** white `#FFFFFF`, charcoal `#1C1C1E`, soft peach `#FFF1EB`.
+- **Font:** Montserrat (bold for headlines).
+- **Logo:** the orange "b" icon (`assets/rundzee-icon.png`) plus the word **RUNDZEE** in capitals. The **N and D stay separate**, never joined.
+- **Photos:** real-looking, happy, warm people: merchants, riders, providers and customers smiling together.
+
+## Never mix the two countries
+| | USA | Philippines |
+|---|---|---|
+| Cities | Seattle, Tacoma, Auburn, Kent, Redmond + 50 mi | Davao City, Metro Manila, Cebu |
+| People and backgrounds in photos | Americans, Seattle-area scenes | Filipinos, Philippine scenes |
+| Language | English | English, Tagalog, Bisaya |
+| Payouts | Bank account | Bank, GCash, Maya |
+
+## Money
+- **Never show amounts:** no prices, earnings, fees or percentages. Say **"earn money"** (Tagalog: "kumita ng pera"; Bisaya: "pagkita og kwarta"). Sample numbers get read as promises.
+- It's fine to say "free to sign up", "no monthly fee" and "a small fee only when you make a sale".
+
+## The 4 apps
+**Customer**, **Merchant** (food and shops), **Rider** (pickup and delivery) and **Provider** (home services). Each has its own campaign.
+
+## Before posting
+- Follow each Facebook group's rules and ask the admin first. Don't spam.
+- **US home cooks:** Washington only allows shelf-stable foods from a home kitchen (Cottage Food permit). Cooked meals need a commercial or commissary kitchen. Don't promise home-cooked meal sales in WA.
+- **Every email:** include an unsubscribe link and the business address.
+
+## Where things are
+- Emails: `email-*.html` (rebuild with `node build.js` and `node build-partners.js`)
+- Ready-to-post social posts, restaurant leads and Filipino communities: `research/target-merchants-and-filipino-communities.md`
+- Photos: `assets/`
