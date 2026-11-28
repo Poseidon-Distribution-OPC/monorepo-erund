@@ -121,6 +121,11 @@ const PH_LOCAL = {
          vision: 'Buhing mga komunidad sa Pilipinas diin modaog online ang matag lokal nga negosyante — gikan Davao, Manila hangtod Cebu — uban sa ilang mga suki.' },
 };
 
+const W = { // money-free wording (owner: never show amounts, just "earn money")
+  en: { earn: 'Earn money', free: 'FREE', none: 'NO', ok: 'Available ✓', fee: 'SMALL FEE' },
+  tl: { earn: 'Kumita ng pera', free: 'LIBRE', none: 'WALA', ok: 'Available ✓', fee: 'MALIIT NA FEE' },
+  ceb: { earn: 'Pagkita og kwarta', free: 'LIBRE', none: 'WALAY', ok: 'Available ✓', fee: 'GAMAY NGA FEE' },
+};
 const font = "'Montserrat','Segoe UI',Roboto,Arial,sans-serif";
 const btn = (href, label, bg, fg) =>
   `<a href="${href}" style="display:inline-block;background:${bg};color:${fg};font-family:${font};font-weight:700;font-size:15px;text-decoration:none;padding:15px 26px;border-radius:12px">${label}</a>`;
@@ -139,18 +144,18 @@ const row = (name, price) => `<table width="100%" cellpadding="0" cellspacing="0
   <td width="26" style="padding:5px"><div style="width:24px;height:24px;border-radius:6px;background:${B.peach}"></div></td>
   <td style="font:600 9px ${font};color:${B.ink};padding:4px 2px">${name}<br><span style="color:${B.orange}">${price}</span></td></tr></table>`;
 
-function screens(r, t, S) {
+function screens(r, t, S, lang) {
   const R = REGIONS[r], T = TYPES[t], it = T.items[r], U = S.ui;
   const store = phone(S.store[t], `<div style="height:52px;border-radius:10px;background:linear-gradient(135deg,${B.orange},#FF9A6B)"></div>
     <div style="font:700 10px ${font};color:${B.ink};margin:8px 0 2px">${S.store[t]} ★ 4.9</div>
     <div style="font:500 8px ${font};color:${B.gray};margin-bottom:8px">${U.open} · ${R.cities[0]}</div>
-    ${row(it[0], R.cur + R.price[0])}${row(it[1], R.cur + R.price[1])}`);
+    ${row(it[0], W[lang].ok)}${row(it[1], W[lang].ok)}`);
   const upload = phone(U.upload(S.list[t]), `<div style="border:2px dashed ${B.orange};border-radius:10px;text-align:center;padding:16px 4px;font:700 9px ${font};color:${B.orange}">${U.add}</div>
     <div style="font:600 8px ${font};color:${B.gray};margin:8px 0 3px">${U.name}</div><div style="border:1px solid ${B.line};border-radius:6px;padding:5px;font:600 9px ${font}">${it[2]}</div>
-    <div style="font:600 8px ${font};color:${B.gray};margin:6px 0 3px">${U.price}</div><div style="border:1px solid ${B.line};border-radius:6px;padding:5px;font:600 9px ${font}">${R.cur}${R.price[2]}</div>
+    <div style="font:600 8px ${font};color:${B.gray};margin:6px 0 3px">${U.price}</div><div style="border:1px solid ${B.line};border-radius:6px;padding:5px;font:600 9px ${font}">${W[lang].ok}</div>
     <div style="background:${B.orange};color:#fff;border-radius:8px;text-align:center;padding:7px;font:700 9px ${font};margin-top:10px">${U.save}</div>`);
   const orders = phone(U.sales, `<div style="background:${B.peach};border-radius:10px;padding:10px;text-align:center">
-    <div style="font:500 8px ${font};color:${B.gray}">${U.earn}</div><div style="font:800 18px ${font};color:${B.orange}">${R.cur}${r === 'ph' ? '8,450' : '612.40'}</div></div>
+    <div style="font:500 8px ${font};color:${B.gray}">${U.earn}</div><div style="font:800 13px ${font};color:${B.orange}">💰 ${W[lang].earn}</div></div>
     <div style="font:700 9px ${font};color:${B.ink};margin:8px 0 4px">${U.orders}</div>
     ${row('#1042 · ' + it[0], U.ready)}${row('#1043 · ' + it[1], U.prep)}`);
   return `<table width="100%" cellpadding="0" cellspacing="0"><tr>${store}${upload}${orders}</tr></table>`;
@@ -192,7 +197,7 @@ function email(r, t, lang = 'en') {
 <tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${t}.jpg" width="620" alt="Happy local merchants serving customers with Rundzee" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td class="px" align="center" style="padding:14px 40px 0;font:600 13px ${font};color:${B.gray};font-style:italic">${S.tagline}</td></tr>
 <tr><td class="px" style="padding:0 40px"><table width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${B.line}"><tr>
- ${perk(R.cur + '0', S.perks[0])}${perk(R.cur + '0', S.perks[1])}${perk(C.COMMISSION, S.perks[2])}</tr></table></td></tr>
+ ${perk(W[lang].free, S.perks[0])}${perk(W[lang].none, S.perks[1])}${perk(W[lang].fee, S.perks[2])}</tr></table></td></tr>
 
 <tr><td class="px" style="padding:30px 40px 6px;font-family:${font}">
  <p style="font-size:16px;line-height:1.65;color:${B.ink};margin:0 0 12px">${R.hi}</p>
@@ -201,7 +206,7 @@ function email(r, t, lang = 'en') {
 
 <tr><td class="px" style="padding:28px 34px 8px">
  <div style="font:800 20px ${font};color:${B.ink};padding:0 6px 14px">${S.appTitle}</div>
- ${screens(r, t, S)}
+ ${screens(r, t, S, lang)}
 </td></tr>
 
 <tr><td class="px" style="padding:30px 40px 6px">
@@ -237,7 +242,7 @@ function email(r, t, lang = 'en') {
   return { subject, html };
 }
 
-module.exports = { B, C, REGIONS, font, btn, phone, row, step, perk };
+module.exports = { W, B, C, REGIONS, font, btn, phone, row, step, perk };
 if (require.main !== module) return;
 
 const out = [];

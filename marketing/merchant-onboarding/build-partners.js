@@ -3,7 +3,7 @@
 // USA = English, $, Seattle area. PH = English, Tagalog, Bisaya, ₱, Davao/Manila/Cebu. Never mix.
 // Rider pay and requirements below are placeholders until ops confirms them. Check them before sending.
 const fs = require('fs');
-const { B, C, REGIONS, font, btn, phone, row, step, perk } = require('./build.js');
+const { W, B, C, REGIONS, font, btn, phone, row, step, perk } = require('./build.js');
 
 const LINKS = { RIDER_SIGNUP: '{{RIDER_SIGNUP_LINK}}', PROVIDER_SIGNUP: '{{PROVIDER_SIGNUP_LINK}}' };
 
@@ -129,22 +129,22 @@ const EN_MISSION = 'Empower every local merchant, rider and service provider wit
 
 const label = (t, x) => `<div style="font:600 8px ${font};color:${B.gray};margin:6px 0 2px">${t}</div><div style="font:700 9px ${font};color:${B.ink}">${x}</div>`;
 const obtn = t => `<div style="background:${B.orange};color:#fff;border-radius:8px;text-align:center;padding:7px;font:700 9px ${font};margin-top:10px">${t}</div>`;
-const stat = (big, small) => `<div style="background:${B.peach};border-radius:10px;padding:10px;text-align:center"><div style="font:500 8px ${font};color:${B.gray}">${small}</div><div style="font:800 18px ${font};color:${B.orange}">${big}</div></div>`;
+const stat = (big, small) => `<div style="background:${B.peach};border-radius:10px;padding:10px;text-align:center"><div style="font:500 8px ${font};color:${B.gray}">${small}</div><div style="font:800 13px ${font};color:${B.orange}">${big}</div></div>`;
 
-function screens(kind, r, S, M, cur, city) {
+function screens(kind, r, S, M, cur, city, lang) {
   const U = S[kind].ui;
   const shops = (r === 'ph' && S === STR.en) ? M.rider.shops : S.rider.shops;
   if (kind === 'rider') return [
     phone(U.s1, `<div style="background:#16a34a;color:#fff;border-radius:999px;text-align:center;padding:8px;font:800 11px ${font}">${U.go}</div>
       <div style="height:90px;border-radius:10px;margin:10px 0;background:repeating-linear-gradient(45deg,${B.peach},${B.peach} 8px,#fff 8px,#fff 16px);text-align:center;line-height:90px;font-size:22px">📍</div>
       <div style="font:600 9px ${font};color:${B.gray};text-align:center">${U.near}</div>`),
-    phone(U.s2, `${stat(cur + M.rider.fare, U.s2)}${label(U.pick, shops[0])}${label(U.drop, shops[1])}${obtn(U.accept)}`),
-    phone(U.s3, `${stat(cur + M.rider.week, U.wk)}${row(U.trips, '48')}${row(U.tip, cur + (r === 'ph' ? '720' : '96.00'))}`),
+    phone(U.s2, `${stat('💰 ' + W[lang].earn, U.s2)}${label(U.pick, shops[0])}${label(U.drop, shops[1])}${obtn(U.accept)}`),
+    phone(U.s3, `${stat('💰 ' + W[lang].earn, U.wk)}${row(U.trips, '48')}${row(U.tip, '✓')}`),
   ].join('');
   return [
     phone(U.s1, M.provider.services.slice(0, 4).map(x => row(x, '✓')).join('')),
-    phone(U.s2, `${stat(cur + M.provider.jobPrice, M.provider.job)}${label('📅', U.when)}${label('📍', city)}${obtn(U.accept)}`),
-    phone(U.s3, `${stat(cur + M.provider.week, U.wk)}${row(U.jobs, '12')}${row(U.rate, '★ 4.9')}`),
+    phone(U.s2, `${stat('🛠️ ' + M.provider.job, U.s2)}${label('📅', U.when)}${label('📍', city)}${obtn(U.accept)}`),
+    phone(U.s3, `${stat('💰 ' + W[lang].earn, U.wk)}${row(U.jobs, '12')}${row(U.rate, '★ 4.9')}`),
   ].join('');
 }
 
@@ -160,7 +160,7 @@ function email(r, kind, lang) {
   const chips = R.cities.map(c => `<span style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 11px;margin:3px 2px;font:600 12px ${font}">${c}</span>`).join('') +
     (R.extra ? `<span style="display:inline-block;color:#fff;opacity:.85;padding:5px 6px;font:600 12px ${font}">${R.extra}</span>` : '');
   const perks = kind === 'rider' ? K.perkBig.map((b, i) => perk(b, K.perks[i])).join('')
-    : `${perk(R.cur + '0', K.perks[0])}${perk('✓', K.perks[1])}${perk(C.COMMISSION, K.perks[2])}`;
+    : `${perk(W[lang].free, K.perks[0])}${perk('✓', K.perks[1])}${perk(W[lang].fee, K.perks[2])}`;
   const extra = kind === 'rider'
     ? `<div style="font:800 20px ${font};color:${B.ink};margin:0 0 12px">${S.reqTitle}</div>` + reqs.map(x => `<div style="font:600 14px ${font};color:${B.ink};padding:4px 0">✅ ${x}</div>`).join('')
     : `<div style="font:800 20px ${font};color:${B.ink};margin:0 0 12px">${S.reqTitle}</div>` + M.provider.services.map(x => `<span style="display:inline-block;background:${B.peach};color:${B.ink};border-radius:999px;padding:7px 13px;margin:3px;font:600 13px ${font}">${x}</span>`).join('');
@@ -189,7 +189,7 @@ function email(r, kind, lang) {
 </td></tr>
 <tr><td class="px" style="padding:28px 34px 8px">
  <div style="font:800 20px ${font};color:${B.ink};padding:0 6px 14px">${S.appTitle}</div>
- <table width="100%" cellpadding="0" cellspacing="0"><tr>${screens(kind, r, S, M, R.cur, R.cities[0])}</tr></table>
+ <table width="100%" cellpadding="0" cellspacing="0"><tr>${screens(kind, r, S, M, R.cur, R.cities[0], lang)}</tr></table>
 </td></tr>
 <tr><td class="px" style="padding:30px 40px 6px">${extra}</td></tr>
 <tr><td class="px" style="padding:30px 40px 6px">
