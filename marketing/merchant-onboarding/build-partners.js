@@ -1,6 +1,6 @@
 // Rundzee RIDER and PROVIDER onboarding emails: run `node build-partners.js`
 // Uses the same brand system and links as build.js (edit the C config there).
-// USA = English, $, Seattle area. PH = English, Tagalog, Bisaya, ₱, Davao/Manila/Cebu. Never mix.
+// USA = English, $, Kent & Tukwila only. PH = English, Tagalog, Bisaya, ₱, Davao/Manila/Cebu. Never mix.
 // Rider pay and requirements below are placeholders until ops confirms them. Check them before sending.
 const fs = require('fs');
 const { APPS, dlButtons, W, B, C, REGIONS, font, btn, phone, row, step, perk } = require('./build.js');
@@ -150,7 +150,7 @@ function screens(kind, r, S, M, cur, city, lang) {
 function email(r, kind, lang) {
   const S = STR[lang], K = S[kind], M = MARKET[r], A = C.ASSET_BASE;
   const R = { ...REGIONS[r], ...(PH_LOCAL[lang] || {}) };
-  const city = { tl: 'Metro Manila', ceb: 'Davao ug Cebu' }[lang] || R.cities[0];
+  const city = { tl: 'Metro Manila', ceb: 'Davao ug Cebu' }[lang] || (r === 'usa' ? R.area : R.cities[0]);
   const subject = K.subject(city);
   const signup = APPS[kind].signup;
   const payout = { tl: 'iyong bangko o GCash / Maya', ceb: 'imong bangko o GCash / Maya' }[lang] || M[kind].payout;

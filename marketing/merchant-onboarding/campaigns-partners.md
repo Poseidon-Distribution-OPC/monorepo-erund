@@ -2,8 +2,8 @@
 
 | Cities | Language | Type | Subject | File |
 |---|---|---|---|---|
-| Seattle, Tacoma, Auburn, Kent, Redmond | English | rider | Ride with Rundzee in Seattle. Earn on your schedule | email-usa-rider.html |
-| Seattle, Tacoma, Auburn, Kent, Redmond | English | provider | Get booked on Rundzee. Free for Seattle service pros | email-usa-provider.html |
+| Kent, Tukwila | English | rider | Ride with Rundzee in Kent & Tukwila. Earn on your schedule | email-usa-rider.html |
+| Kent, Tukwila | English | provider | Get booked on Rundzee. Free for Kent & Tukwila service pros | email-usa-provider.html |
 | Davao City, Metro Manila, Cebu | English | rider | Ride with Rundzee in Davao City. Earn on your schedule | email-ph-rider.html |
 | Davao City, Metro Manila, Cebu | English | provider | Get booked on Rundzee. Free for Davao City service pros | email-ph-provider.html |
 | Davao City, Metro Manila, Cebu | Tagalog | rider | Mag-rider sa Rundzee sa Metro Manila. Kumita sa sarili mong oras | email-ph-rider-tl.html |

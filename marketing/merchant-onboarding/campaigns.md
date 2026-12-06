@@ -2,8 +2,8 @@
 
 | Cities | Language | Type | Subject | File |
 |---|---|---|---|---|
-| Seattle, Tacoma, Auburn, Kent, Redmond | English | food | Get your kitchen on Rundzee — free for Seattle food merchants | email-usa-food.html |
-| Seattle, Tacoma, Auburn, Kent, Redmond | English | shop | Open your shop on Rundzee — free for Seattle merchants | email-usa-shop.html |
+| Kent, Tukwila | English | food | Get your kitchen on Rundzee — free for Kent & Tukwila food merchants | email-usa-food.html |
+| Kent, Tukwila | English | shop | Open your shop on Rundzee — free for Kent & Tukwila merchants | email-usa-shop.html |
 | Davao City, Metro Manila, Cebu | English | food | Get your kitchen on Rundzee — free for Davao City food merchants | email-ph-food.html |
 | Davao City, Metro Manila, Cebu | English | shop | Open your shop on Rundzee — free for Davao City merchants | email-ph-shop.html |
 | Davao City, Metro Manila, Cebu | Tagalog | food | Ilagay ang iyong kainan sa Rundzee — LIBRE para sa mga food merchant sa Metro Manila | email-ph-food-tl.html |

@@ -12,7 +12,7 @@ const C = {
   MISSION: 'Empower every local food and shop merchant with free, simple tools to reach more customers and keep more of what they earn.',
 };
 const REGIONS = {
-  usa: { area: 'Greater Seattle', cities: ['Seattle', 'Tacoma', 'Auburn', 'Kent', 'Redmond'], extra: '+ 50-mile radius', cur: '$', price: ['14.50', '9.75', '6.00'], payout: 'your bank account', hi: 'Hi there,', bye: 'Thank you,',
+  usa: { area: 'Kent & Tukwila', cities: ['Kent', 'Tukwila'], extra: '', cur: '$', price: ['14.50', '9.75', '6.00'], payout: 'your bank account', hi: 'Hi there,', bye: 'Thank you,',
          address: 'Poseidon OPC · Auburn, WA, USA',
          vision: 'Thriving Puget Sound neighborhoods where every local merchant wins online, together with their community.' },
   ph:  { area: 'the Philippines', cities: ['Davao City', 'Metro Manila', 'Cebu'], extra: '', cur: '₱', price: ['245', '180', '95'], payout: 'your bank or GCash / Maya', hi: 'Magandang araw po!', bye: 'Maraming salamat po,',
@@ -178,7 +178,7 @@ function email(r, t, lang = 'en') {
   const S = STR[lang], A = C.ASSET_BASE;
   const R = { ...REGIONS[r], ...(PH_LOCAL[lang] || {}) };
   const mission = R.mission || C.MISSION;
-  const subject = S.subject(t, { tl: 'Metro Manila', ceb: 'Davao ug Cebu' }[lang] || R.cities[0]);
+  const subject = S.subject(t, { tl: 'Metro Manila', ceb: 'Davao ug Cebu' }[lang] || (r === 'usa' ? R.area : R.cities[0]));
   const chips = R.cities.map(c => `<span style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 11px;margin:3px 2px;font:600 12px ${font}">${c}</span>`).join('') +
     (R.extra ? `<span style="display:inline-block;color:#fff;opacity:.85;padding:5px 6px;font:600 12px ${font}">${R.extra}</span>` : '');
   const html = `<!doctype html><html lang="${lang === 'ceb' ? 'ceb' : lang === 'tl' ? 'tl' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

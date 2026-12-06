@@ -12,8 +12,8 @@ Every post, email, flyer and ad must follow these rules. Copy from the templates
 ## Never mix the two countries
 | | USA | Philippines |
 |---|---|---|
-| Cities | Seattle, Tacoma, Auburn, Kent, Redmond + 50 mi | Davao City, Metro Manila, Cebu |
-| People and backgrounds in photos | Americans, Seattle-area scenes | Filipinos, Philippine scenes |
+| Cities | Kent & Tukwila only (launch area) | Davao City, Metro Manila, Cebu |
+| People and backgrounds in photos | Americans, Kent / Tukwila-area scenes (no Seattle landmarks) | Filipinos, Philippine scenes |
 | Language | English | English, Tagalog, Bisaya |
 | Payouts | Bank account | Bank, GCash, Maya |
 

@@ -1,7 +1,7 @@
 # Rundzee onboarding campaigns
 
 Rule: the US and Philippine campaigns are separate and must match their own country.
-- People in photos: US campaigns show Americans in Seattle-area settings. PH campaigns show Filipinos in Davao, Manila or Cebu settings.
+- People in photos: US campaigns show Americans in Kent / Tukwila-area settings (no Seattle landmarks). PH campaigns show Filipinos in Davao, Manila or Cebu settings.
 - Backgrounds and locations, currency ($ / ₱), language (US English / PH English, Tagalog, Bisaya), cities, food items, payouts.
 
 | Audience | Script | Files |
