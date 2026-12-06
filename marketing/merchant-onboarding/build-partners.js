@@ -225,7 +225,15 @@ for (const r of ['usa', 'ph']) for (const lang of LANGS[r]) for (const kind of [
   const file = `email-${r}-${kind}${lang === 'en' ? '' : '-' + lang}.html`;
   // US wording rule: say "driver", never "rider" (Rundzee US is a platform only).
   const out_html = r === 'usa' ? html.replace(/\bRide with\b/g, 'Drive with').replace(/\brider(s?)\b/g, 'driver$1').replace(/\bRider(s?)\b/g, 'Driver$1').replace(/\bRIDER(S?)\b/g, 'DRIVER$1').replace(/Your ride\./g, 'Your car.') : html;
-  fs.writeFileSync(file, out_html);
+  // US driver launch area is Kent & Tukwila only (Seattle has its own driver pay law; not served yet).
+  let fin = out_html;
+  if (r === 'usa' && kind === 'rider') {
+    fin = fin.replace(/<span[^>]*>(Auburn|Kent|Redmond|\+ 50-mile radius)<\/span>/g, '')
+      .replace(/>Seattle</, '>Kent<').replace(/>Tacoma</, '>Tukwila<')
+      .replace(/Greater Seattle/g, 'Kent & Tukwila').replace(/in Seattle/g, 'in Kent & Tukwila');
+    if (/Seattle|Tacoma|Redmond/.test(fin)) throw new Error('US driver email still names Seattle-area cities');
+  }
+  fs.writeFileSync(file, fin);
   out.push(`| ${REGIONS[r].cities.join(', ')} | ${NAME[lang]} | ${kind} | ${subject} | ${file} |`);
 }
 fs.writeFileSync('campaigns-partners.md', `# Rundzee rider & provider campaigns\n\n| Cities | Language | Type | Subject | File |\n|---|---|---|---|---|\n${out.join('\n')}\n`);
