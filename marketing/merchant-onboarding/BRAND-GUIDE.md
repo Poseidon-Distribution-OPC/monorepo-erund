@@ -19,7 +19,7 @@ Every post, email, flyer and ad must follow these rules. Copy from the templates
 
 ## Money
 - **Never show amounts:** no prices, earnings, fees or percentages. Say **"earn money"** (Tagalog: "kumita ng pera"; Bisaya: "pagkita og kwarta"). Sample numbers get read as promises.
-- It's fine to say "free to sign up", "no monthly fee" and "a small fee only when you make a sale".
+- **Price and fee claims are ON HOLD until the CFO approves.** Only say "free to sign up" and "earn money". No commission, monthly-fee or payout-timing claims.
 
 ## The 4 apps
 **Customer**, **Merchant** (food and shops), **Rider** (pickup and delivery) and **Provider** (home services). Each has its own campaign.
@@ -33,3 +33,8 @@ Every post, email, flyer and ad must follow these rules. Copy from the templates
 - Emails: `email-*.html` (rebuild with `node build.js` and `node build-partners.js`)
 - Ready-to-post social posts, restaurant leads and Filipino communities: `research/target-merchants-and-filipino-communities.md`
 - Photos: `assets/`
+
+## Wording rules (from the coordinator, 4 Dec)
+- **US:** say **driver**, never "rider". Rundzee is a platform only.
+- **Payouts:** never promise automatic or instant payouts. US payouts are paused in the app for now.
+- **Providers:** never say "keep 95%". Don't mention fees at all until the CFO approves.

@@ -29,27 +29,27 @@ const STR = {
     reqTitle: 'What you need', appTitle: 'What you’ll see in the app', stepsTitle: 'Start in about 10 minutes',
     rider: {
       subject: city => `Ride with Rundzee in ${city}. Earn on your schedule`,
-      pre: 'Free to sign up. Pick your own hours. Get paid for every delivery.',
+      pre: 'Free to sign up. Pick your own hours. Earn money on every delivery.',
       kicker: 'Now recruiting delivery riders', h1: 'Your ride.<br>Your hours.<br>Your earnings.',
       cta: 'Become a Rundzee rider →', tagline: 'Happy riders. Happy neighbors. That’s the Rundzee way.',
-      perks: ['to sign up', 'your schedule', 'every delivery'], perkBig: ['FREE', 'YOU', 'PAID'],
-      intro: (a, v) => `We're looking for friendly, reliable riders across ${a} to deliver food and shop orders from local merchants to their neighbors with <b>Rundzee</b>. Use your ${v}, go online whenever you want, and get paid for every delivery. <b style="color:${B.orange}">Signing up is free.</b>`,
+      perks: ['to sign up', 'your schedule', 'on every delivery'], perkBig: ['FREE', 'YOU', 'EARN'],
+      intro: (a, v) => `We're looking for friendly, reliable riders across ${a} to deliver food and shop orders from local merchants to their neighbors with <b>Rundzee</b>. Use your ${v}, go online whenever you want, and earn money on every delivery. <b style="color:${B.orange}">Signing up is free.</b>`,
       steps: p => [['Download Rundzee', 'Free on the App Store and Google Play.'], ['Tap “Become a Rider”', 'Sign up with your phone number or email.'],
-        ['Upload your documents', 'ID, license and vehicle details. We review them quickly.'], ['Connect payouts', `Earnings go straight to ${p}.`],
+        ['Upload your documents', 'ID, license and vehicle details. We review them quickly.'], ['Add your payout details', `Link ${p} so you’re ready for payouts.`],
         ['Go online', 'Flip the switch whenever you’re ready to ride.'], ['Accept & deliver', 'See the pickup, the drop-off and your earnings before you accept.']],
       ui: { s1: 'You’re online', go: 'Online ●', near: 'Waiting for orders nearby…', s2: 'New delivery', pick: 'Pickup', drop: 'Drop-off', accept: 'Accept', s3: 'Earnings', wk: 'This week', trips: 'Deliveries', tip: 'Tips' },
       shops: ['Pike St Teriyaki', 'Capitol Hill · 2.1 mi'],
     },
     provider: {
       subject: city => `Get booked on Rundzee. Free for ${city} service pros`,
-      pre: 'Free to list your services. Set your own rates. Small fee only when you get booked.',
+      pre: 'Free to list your services. Set your own rates. Get more bookings.',
       kicker: 'Now onboarding service providers', h1: 'Your skills.<br>More bookings.<br>Zero sign-up cost.',
       cta: 'Become a Rundzee provider →', tagline: 'Happy pros. Happy homes. That’s the Rundzee way.',
-      perks: ['to list services', 'set your own rates', 'only when booked'],
-      intro: a => `We're inviting cleaners, handymen, plumbers, electricians and other home service pros across ${a} to join <b>Rundzee</b>, the local app where neighbors book trusted help. <b style="color:${B.orange}">Listing is free.</b> You set your prices and hours, and we only earn a small share when you get booked.`,
+      perks: ['to list services', 'set your own rates', 'more bookings'],
+      intro: a => `We're inviting cleaners, handymen, plumbers, electricians and other home service pros across ${a} to join <b>Rundzee</b>, the local app where neighbors book trusted help. <b style="color:${B.orange}">Listing is free.</b> You set your own prices and hours.`,
       steps: p => [['Download Rundzee', 'Free on Google Play (iPhone version coming soon).'], ['Tap “Become a Provider”', 'Sign up with your phone number or email.'],
         ['Build your profile', 'Photo, services, service area, rates and availability.'], ['Verify your ID', 'Plus any license or certificate for your trade.'],
-        ['Connect payouts', `Payments go straight to ${p}.`], ['Get booked', 'Accept jobs, chat with customers and get rated.']],
+        ['Add your payout details', `Link ${p} so you’re ready for payouts.`], ['Get booked', 'Accept jobs, chat with customers and get rated.']],
       ui: { s1: 'Your services', s2: 'New booking', when: 'Tomorrow · 10:00 AM', accept: 'Accept job', s3: 'Earnings', wk: 'This week', jobs: 'Jobs done', rate: 'Rating' },
     },
   },
@@ -74,11 +74,11 @@ const STR = {
     },
     provider: {
       subject: city => `Ma-book sa Rundzee. LIBRE para sa mga service provider sa ${city}`,
-      pre: 'Libre ang pag-lista ng serbisyo. Ikaw ang magtatakda ng presyo. Maliit na bayad lang kapag may booking.',
+      pre: 'Libre ang pag-lista ng serbisyo. Ikaw ang magtatakda ng presyo. Mas maraming booking.',
       kicker: 'Tumatanggap na kami ng service providers', h1: 'Iyong galing.<br>Mas maraming booking.<br>Libreng mag-sign up.',
       cta: 'Maging Rundzee provider →', tagline: 'Masayang pro. Masayang tahanan. Ganyan sa Rundzee.',
-      perks: ['sa pag-lista', 'ikaw ang magpe-presyo', 'kapag may booking lang'],
-      intro: a => `Iniimbitahan namin ang mga aircon technician, tubero, electrician, tagalinis, labandera at iba pang home service pro sa ${a} na sumali sa <b>Rundzee</b>, ang lokal na app kung saan nagbu-book ang mga kapitbahay ng maaasahang serbisyo. <b style="color:${B.orange}">Libre ang pag-lista.</b> Ikaw ang magtatakda ng presyo at oras, at maliit na porsyento lang ang kinikita namin kapag may booking ka.`,
+      perks: ['sa pag-lista', 'ikaw ang magpe-presyo', 'mas maraming booking'],
+      intro: a => `Iniimbitahan namin ang mga aircon technician, tubero, electrician, tagalinis, labandera at iba pang home service pro sa ${a} na sumali sa <b>Rundzee</b>, ang lokal na app kung saan nagbu-book ang mga kapitbahay ng maaasahang serbisyo. <b style="color:${B.orange}">Libre ang pag-lista.</b> Ikaw ang magtatakda ng presyo at oras.`,
       steps: p => [['I-download ang Rundzee', 'Libre sa Google Play (paparating na ang iPhone version).'], ['I-tap ang “Become a Provider”', 'Mag-sign up gamit ang mobile number o email.'],
         ['Buuin ang profile', 'Litrato, serbisyo, lugar na sakop, presyo at oras.'], ['I-verify ang ID', 'Pati lisensya o sertipiko (hal. TESDA) kung mayroon.'],
         ['I-connect ang payout', `Diretsong papasok ang bayad sa ${p}.`], ['Ma-book!', 'Tumanggap ng trabaho, makipag-chat sa customer at makakuha ng rating.']],
@@ -106,11 +106,11 @@ const STR = {
     },
     provider: {
       subject: city => `Ma-book sa Rundzee. LIBRE para sa mga service provider sa ${city}`,
-      pre: 'Libre ang pag-lista sa serbisyo. Ikaw ang motakda sa presyo. Gamay ra nga bayad kung naa kay booking.',
+      pre: 'Libre ang pag-lista sa serbisyo. Ikaw ang motakda sa presyo. Daghang booking.',
       kicker: 'Nagdawat na mi og service providers', h1: 'Imong kahanas.<br>Daghang booking.<br>Libre ang pag-sign up.',
       cta: 'Mahimong Rundzee provider →', tagline: 'Malipayong pro. Malipayong panimalay. Mao na ang Rundzee.',
-      perks: ['sa pag-lista', 'ikaw ang mopresyo', 'kung naa ra kay booking'],
-      intro: a => `Gidapit namo ang mga aircon technician, tubero, electrician, tiglimpyo, labandera ug uban pang home service pro sa ${a} nga moapil sa <b>Rundzee</b>, ang lokal nga app diin ang mga silingan mo-book og kasaligan nga serbisyo. <b style="color:${B.orange}">Libre ang pag-lista.</b> Ikaw ang motakda sa presyo ug oras, ug gamay ra nga porsyento among kitaon kung naa kay booking.`,
+      perks: ['sa pag-lista', 'ikaw ang mopresyo', 'daghang booking'],
+      intro: a => `Gidapit namo ang mga aircon technician, tubero, electrician, tiglimpyo, labandera ug uban pang home service pro sa ${a} nga moapil sa <b>Rundzee</b>, ang lokal nga app diin ang mga silingan mo-book og kasaligan nga serbisyo. <b style="color:${B.orange}">Libre ang pag-lista.</b> Ikaw ang motakda sa presyo ug oras.`,
       steps: p => [['I-download ang Rundzee', 'Libre sa Google Play (moabot na ang iPhone version).'], ['I-tap ang “Become a Provider”', 'Pag-sign up gamit ang mobile number o email.'],
         ['Himoa ang profile', 'Litrato, serbisyo, lugar nga sakop, presyo ug oras.'], ['I-verify ang ID', 'Apil ang lisensya o sertipiko (pananglitan TESDA) kung naa.'],
         ['I-connect ang payout', `Diretso mosulod ang bayad sa ${p}.`], ['Ma-book!', 'Pagdawat og trabaho, pakig-chat sa customer ug pagkuha og rating.']],
@@ -159,7 +159,7 @@ function email(r, kind, lang) {
   const chips = R.cities.map(c => `<span style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 11px;margin:3px 2px;font:600 12px ${font}">${c}</span>`).join('') +
     (R.extra ? `<span style="display:inline-block;color:#fff;opacity:.85;padding:5px 6px;font:600 12px ${font}">${R.extra}</span>` : '');
   const perks = kind === 'rider' ? K.perkBig.map((b, i) => perk(b, K.perks[i])).join('')
-    : `${perk(W[lang].free, K.perks[0])}${perk('✓', K.perks[1])}${perk(W[lang].fee, K.perks[2])}`;
+    : `${perk(W[lang].free, K.perks[0])}${perk('✓', K.perks[1])}${perk('★', K.perks[2])}`;
   const extra = kind === 'rider'
     ? `<div style="font:800 20px ${font};color:${B.ink};margin:0 0 12px">${S.reqTitle}</div>` + reqs.map(x => `<div style="font:600 14px ${font};color:${B.ink};padding:4px 0">✅ ${x}</div>`).join('')
     : `<div style="font:800 20px ${font};color:${B.ink};margin:0 0 12px">${S.reqTitle}</div>` + M.provider.services.map(x => `<span style="display:inline-block;background:${B.peach};color:${B.ink};border-radius:999px;padding:7px 13px;margin:3px;font:600 13px ${font}">${x}</span>`).join('');
@@ -223,7 +223,9 @@ const out = [];
 for (const r of ['usa', 'ph']) for (const lang of LANGS[r]) for (const kind of ['rider', 'provider']) {
   const { subject, html } = email(r, kind, lang);
   const file = `email-${r}-${kind}${lang === 'en' ? '' : '-' + lang}.html`;
-  fs.writeFileSync(file, html);
+  // US wording rule: say "driver", never "rider" (Rundzee US is a platform only).
+  const out_html = r === 'usa' ? html.replace(/\bRide with\b/g, 'Drive with').replace(/\brider(s?)\b/g, 'driver$1').replace(/\bRider(s?)\b/g, 'Driver$1').replace(/\bRIDER(S?)\b/g, 'DRIVER$1').replace(/Your ride\./g, 'Your car.') : html;
+  fs.writeFileSync(file, out_html);
   out.push(`| ${REGIONS[r].cities.join(', ')} | ${NAME[lang]} | ${kind} | ${subject} | ${file} |`);
 }
 fs.writeFileSync('campaigns-partners.md', `# Rundzee rider & provider campaigns\n\n| Cities | Language | Type | Subject | File |\n|---|---|---|---|---|\n${out.join('\n')}\n`);

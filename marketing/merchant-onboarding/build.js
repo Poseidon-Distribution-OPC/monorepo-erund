@@ -44,12 +44,12 @@ const STR = {
     listItems: { food: 'dishes, prices and photos', shop: 'products, prices, stock and photos' },
     store: { food: 'Your Kitchen', shop: 'Your Shop' },
     subject: (t, city) => t === 'food' ? `Get your kitchen on Rundzee — free for ${city} food merchants` : `Open your shop on Rundzee — free for ${city} merchants`,
-    preheader: 'Free to join. No monthly fees. Rundzee only earns a small share when you make a sale.',
+    preheader: 'Free to join. Reach more local customers and earn money with Rundzee.',
     kicker: t => `Now onboarding ${t} merchants`,
     h1: w => `Your ${w}.<br>More customers.<br>Zero sign-up cost.`,
     cta: 'Become a Rundzee merchant →', tagline: 'Happy merchants. Happy neighbors. That’s the Rundzee way.',
-    perks: ['to sign up', 'monthly fees', 'only when you sell'],
-    intro: (noun, area) => `We're inviting ${noun} across ${area} to join <b>Rundzee</b> — the local app where neighbors discover, order from and support businesses like yours. It's <b style="color:#F15F2D">free to join</b>. We only earn a small share when you make a sale, so we only win when you win.`,
+    perks: ['to sign up', 'local customers', 'earn money'],
+    intro: (noun, area) => `We're inviting ${noun} across ${area} to join <b>Rundzee</b> — the local app where neighbors discover, order from and support businesses like yours. It's <b style="color:#F15F2D">free to join</b>, and you can start earning money with more local customers.`,
     appTitle: 'This is what you\'ll get in the app', stepsTitle: 'Live in about 10 minutes',
     steps: (list, listItems, payout) => [
       ['Download Rundzee', 'Free on the App Store and Google Play.'],
@@ -70,12 +70,12 @@ const STR = {
     listItems: { food: 'mga putahe, presyo at litrato', shop: 'mga produkto, presyo, stock at litrato' },
     store: { food: 'Iyong Kainan', shop: 'Iyong Tindahan' },
     subject: (t, city) => t === 'food' ? `Ilagay ang iyong kainan sa Rundzee — LIBRE para sa mga food merchant sa ${city}` : `Buksan ang iyong tindahan sa Rundzee — LIBRE para sa mga negosyante sa ${city}`,
-    preheader: 'Libre ang pag-sign up. Walang buwanang bayad. Maliit na porsyento lang kapag may benta ka.',
+    preheader: 'Libre ang pag-sign up. Mas maraming customer at kumita ng pera sa Rundzee.',
     kicker: t => t === 'food' ? 'Tumatanggap na kami ng food merchants' : 'Tumatanggap na kami ng shop merchants',
     h1: w => `Ang iyong ${w}.<br>Mas maraming suki.<br>Libreng mag-sign up.`,
     cta: 'Maging Rundzee merchant →', tagline: 'Masayang negosyante. Masayang kapitbahay. Ganyan sa Rundzee.',
-    perks: ['sa pag-sign up', 'buwanang bayad', 'kapag may benta lang'],
-    intro: (noun, area) => `Iniimbitahan namin ang ${noun} sa ${area} na sumali sa <b>Rundzee</b> — ang lokal na app kung saan nakakahanap, umoorder at sumusuporta ang mga kapitbahay sa mga negosyong tulad ng sa inyo. <b style="color:#F15F2D">Libre ang pagsali</b>. Maliit na porsyento lang ang kinikita namin kapag may benta kayo — kaya panalo lang kami kapag panalo kayo.`,
+    perks: ['sa pag-sign up', 'mas maraming suki', 'kumita ng pera'],
+    intro: (noun, area) => `Iniimbitahan namin ang ${noun} sa ${area} na sumali sa <b>Rundzee</b> — ang lokal na app kung saan nakakahanap, umoorder at sumusuporta ang mga kapitbahay sa mga negosyong tulad ng sa inyo. <b style="color:#F15F2D">Libre ang pagsali</b>, at puwede ka nang kumita ng pera mula sa mas maraming lokal na customer.`,
     appTitle: 'Ganito ang makikita mo sa app', stepsTitle: 'Live ka na sa loob ng mga 10 minuto',
     steps: (list, listItems, payout) => [
       ['I-download ang Rundzee', 'Libre sa App Store at Google Play.'],
@@ -96,12 +96,12 @@ const STR = {
     listItems: { food: 'mga sud-an, presyo ug litrato', shop: 'mga produkto, presyo, stock ug litrato' },
     store: { food: 'Imong Kan-anan', shop: 'Imong Tindahan' },
     subject: (t, city) => t === 'food' ? `Ibutang ang imong kan-anan sa Rundzee — LIBRE para sa mga food merchant sa ${city}` : `Ablihi ang imong tindahan sa Rundzee — LIBRE para sa mga negosyante sa ${city}`,
-    preheader: 'Libre ang pag-sign up. Walay binulang bayad. Gamay ra nga porsyento kung naa kay halin.',
+    preheader: 'Libre ang pag-sign up. Daghang customer ug pagkita og kwarta sa Rundzee.',
     kicker: t => t === 'food' ? 'Nagdawat na mi og food merchants' : 'Nagdawat na mi og shop merchants',
     h1: w => `Imong ${w}.<br>Daghang suki.<br>Libre ang pag-sign up.`,
     cta: 'Mahimong Rundzee merchant →', tagline: 'Malipayong negosyante. Malipayong silingan. Mao na ang Rundzee.',
-    perks: ['sa pag-sign up', 'binulang bayad', 'kung naa ra kay halin'],
-    intro: (noun, area) => `Gidapit namo ang ${noun} sa ${area} nga moapil sa <b>Rundzee</b> — ang lokal nga app diin ang mga silingan makakita, maka-order ug makasuporta sa mga negosyo sama sa inyo. <b style="color:#F15F2D">Libre ang pag-apil</b>. Gamay ra nga porsyento among kitaon kung naa moy halin — busa modaog ra mi kung modaog mo.`,
+    perks: ['sa pag-sign up', 'daghang suki', 'pagkita og kwarta'],
+    intro: (noun, area) => `Gidapit namo ang ${noun} sa ${area} nga moapil sa <b>Rundzee</b> — ang lokal nga app diin ang mga silingan makakita, maka-order ug makasuporta sa mga negosyo sama sa inyo. <b style="color:#F15F2D">Libre ang pag-apil</b>, ug makasugod ka og pagkita og kwarta gikan sa daghang lokal nga customer.`,
     appTitle: 'Mao ni ang imong makita sa app', stepsTitle: 'Live na ka sulod sa mga 10 minutos',
     steps: (list, listItems, payout) => [
       ['I-download ang Rundzee', 'Libre sa App Store ug Google Play.'],
@@ -202,7 +202,7 @@ function email(r, t, lang = 'en') {
 <tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${t}.jpg" width="620" alt="Happy local merchants serving customers with Rundzee" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td class="px" align="center" style="padding:14px 40px 0;font:600 13px ${font};color:${B.gray};font-style:italic">${S.tagline}</td></tr>
 <tr><td class="px" style="padding:0 40px"><table width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${B.line}"><tr>
- ${perk(W[lang].free, S.perks[0])}${perk(W[lang].none, S.perks[1])}${perk(W[lang].fee, S.perks[2])}</tr></table></td></tr>
+ ${perk(W[lang].free, S.perks[0])}${perk('➕', S.perks[1])}${perk('💰', S.perks[2])}</tr></table></td></tr>
 
 <tr><td class="px" style="padding:30px 40px 6px;font-family:${font}">
  <p style="font-size:16px;line-height:1.65;color:${B.ink};margin:0 0 12px">${R.hi}</p>
