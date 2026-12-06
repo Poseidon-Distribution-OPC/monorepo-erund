@@ -179,7 +179,7 @@ function email(r, kind, lang) {
  <div style="margin:0 0 24px">${chips}</div>
  ${btn(signup, K.cta, '#fff', B.orange)}
 </td></tr>
-<tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${kind}.jpg" width="620" alt="Happy Rundzee ${kind} with a customer" style="display:block;width:100%;height:auto;border:0"></td></tr>
+${r === 'usa' ? '' /* US: no photos until Al sends his own Kent/Tukwila photos */ : `<tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${kind}.jpg" width="620" alt="Happy Rundzee ${kind} with a customer" style="display:block;width:100%;height:auto;border:0"></td></tr>`}
 <tr><td class="px" align="center" style="padding:14px 40px 0;font:600 13px ${font};color:${B.gray};font-style:italic">${K.tagline}</td></tr>
 <tr><td class="px" style="padding:0 40px"><table width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${B.line}"><tr>${perks}</tr></table></td></tr>
 <tr><td class="px" style="padding:30px 40px 6px;font-family:${font}">

@@ -199,7 +199,7 @@ function email(r, t, lang = 'en') {
  ${btn(APPS.merchant.signup, S.cta, '#fff', B.orange)}
 </td></tr>
 
-<tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${t}.jpg" width="620" alt="Happy local merchants serving customers with Rundzee" style="display:block;width:100%;height:auto;border:0"></td></tr>
+${r === 'usa' ? '' /* US: no photos until Al sends his own Kent/Tukwila photos */ : `<tr><td style="padding:0;line-height:0"><img src="${A}/people-${r}-${t}.jpg" width="620" alt="Happy local merchants serving customers with Rundzee" style="display:block;width:100%;height:auto;border:0"></td></tr>`}
 <tr><td class="px" align="center" style="padding:14px 40px 0;font:600 13px ${font};color:${B.gray};font-style:italic">${S.tagline}</td></tr>
 <tr><td class="px" style="padding:0 40px"><table width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${B.line}"><tr>
  ${perk(W[lang].free, S.perks[0])}${perk('➕', S.perks[1])}${perk('💰', S.perks[2])}</tr></table></td></tr>
