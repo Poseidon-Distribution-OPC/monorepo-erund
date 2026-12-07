@@ -12,7 +12,7 @@ const C = {
   MISSION: 'Empower every local food and shop merchant with free, simple tools to reach more customers and keep more of what they earn.',
 };
 const REGIONS = {
-  usa: { area: 'Kent & Tukwila', cities: ['Kent', 'Tukwila'], extra: '', cur: '$', price: ['14.50', '9.75', '6.00'], payout: 'your bank account', hi: 'Hi there,', bye: 'Thank you,',
+  usa: { area: 'Kent & Tukwila', cities: ['Kent', 'Tukwila'], extra: '+ more Washington cities coming soon', cur: '$', price: ['14.50', '9.75', '6.00'], payout: 'your bank account', hi: 'Hi there,', bye: 'Thank you,',
          address: 'Poseidon OPC · Auburn, WA, USA',
          vision: 'Thriving Puget Sound neighborhoods where every local merchant wins online, together with their community.' },
   ph:  { area: 'the Philippines', cities: ['Davao City', 'Metro Manila', 'Cebu'], extra: '', cur: '₱', price: ['245', '180', '95'], payout: 'your bank or GCash / Maya', hi: 'Magandang araw po!', bye: 'Maraming salamat po,',
