@@ -38,3 +38,10 @@ Every post, email, flyer and ad must follow these rules. Copy from the templates
 - **US:** say **driver**, never "rider". Rundzee is a platform only.
 - **Payouts:** never promise automatic or instant payouts. US payouts are paused in the app for now.
 - **Providers:** never say "keep 95%". Don't mention fees at all until the CFO approves.
+
+## Mascot and product lines (8 Dec)
+- **Zee mascot:** `assets/zee-mascot-food.png` (delivery Zee) and `assets/zee-mascot-shop.png` (shopping Zee). Use Zee in every picture and reel.
+- **Every piece shows:** the App Store and Google Play buttons, plus www.rundzee.ph.
+- **6 lines:** Services, Food, Courier, Merchants, Pick-up & Delivery, Ride.
+- **Ride:** list it among the 6 but don't push it. No ride-only ads, no ride prices, no ride driver recruitment. In the US, label it "coming soon".
+- **Rundzee only:** all tabs except the CFO tab advertise Rundzee only.
